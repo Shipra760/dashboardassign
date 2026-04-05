@@ -27,9 +27,7 @@ function DashboardPage() {
   return (
     <Layout>
       {(role) => (
-        <div className="container-fluid py-4">
-
-          {/* Admin Section */}
+        <div className="container-fluid py-md-4">
           {role === "admin" && (
             <div className="mb-4">
               <AddTransaction addTransaction={addTransaction} />

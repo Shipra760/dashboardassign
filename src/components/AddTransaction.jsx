@@ -78,7 +78,6 @@ function AddTransaction({ addTransaction }) {
               + Add Transaction
             </button>
           </div>
-
         </div>
       </form>
     </div>

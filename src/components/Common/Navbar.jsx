@@ -1,17 +1,28 @@
 function Navbar({ dark, setDark }) {
   return (
-    <div className="topbar d-flex justify-content-between align-items-center px-4 py-3">
-      
-      {/* Title */}
-      <h5 className="mb-0 fw-semibold">Dashboard</h5>
+    <div className="navbar-custom">
 
-      {/* Toggle Button */}
-      <button
-        className={`btn ${dark ? "btn-light" : "btn-dark"} px-3`}
-        onClick={() => setDark(!dark)}
-      >
-        {dark ? "☀ Light" : "🌙 Dark"}
-      </button>
+      {/* LEFT */}
+      <h5 className="m-0">Dashboard</h5>
+
+      {/* RIGHT */}
+      <div className="right-section">
+        
+        <button
+          className="btn btn-dark"
+          onClick={() => setDark(!dark)}
+        >
+          🌙 Dark
+        </button>
+
+        <button
+          className="btn btn-primary d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#mobileSidebar"
+        >
+          ☰
+        </button>
+      </div>
     </div>
   );
 }

@@ -1,17 +1,38 @@
-body {
-  margin: 0;
-  font-family: "Poppins", sans-serif;
-  background: #f8fafc;
-   font-size: 15px;
+* {
+  box-sizing: border-box;
+  /* max-width: 100%; */
+  border: none;
 }
 
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f8fafc;
+  font-size: 15px;
+  overflow-x: hidden;
+}
+:focus {
+  outline: none;
+}
+
+.btn:focus,
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);  /* nice blue glow */
+}
+
+/* LAYOUT */
 .app-layout {
   display: flex;
+  width: 100%;
   min-height: 100vh;
 }
 
+/* SIDEBAR */
 .sidebar {
   width: 240px;
+  flex-shrink: 0;
   background: #1e293b;
   color: white;
   padding: 20px;
@@ -22,25 +43,63 @@ body {
   margin-bottom: 20px;
 }
 
+/* MAIN CONTENT */
 .main-content {
   flex: 1;
-  padding: 25px;
+  width: 100%;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #f8fafc;
 }
 
-.topbar {
+/* NAVBAR */
+.navbar-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #ddd;
   background: white;
-  padding: 15px 20px;
-  border-radius: 10px;
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 20px;
+  width: 100%;
 }
 
-.card-custom {
+/* RIGHT SIDE BUTTONS */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar-custom button {
+  white-space: nowrap;
+}
+
+/* CONTENT */
+.content-wrapper {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 16px;
+  overflow-x: hidden;
+}
+
+/* CARDS */
+.card-custom,
+.dashboard-card,
+.summary-card {
   background: white;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 18px;
   border: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.card-custom:hover {
+  transform: translateY(-3px);
 }
 
 .card-custom h3 {
@@ -53,114 +112,79 @@ body {
   color: gray;
 }
 
-.chart-box {
-  width: 100%;
-  height: 280px;
+/* ICON BOX */
+.icon-box {
+  width: 45px;
+  height: 45px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 20px;
 }
 
+/* COLORS */
+.bg-primary {
+  background-color: #3b82f6 !important;
+}
+.bg-success {
+  background-color: #22c55e !important;
+}
+.bg-danger {
+  background-color: #ef4444 !important;
+}
+
+/* TABLE */
 .table {
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .table th {
-  font-size: 14px;
+  font-size: 13px;
 }
 
-.btn {
-  font-size: 14px;
-  padding: 6px 14px;
-}
-
-.form-control,
-.form-select {
-  font-size: 14px;
-  padding: 6px 10px;
-}
-
-.card-custom {
-  transition: all 0.2s ease;
-}
-
-.card-custom:hover {
-  transform: translateY(-3px);
-}
-
-.dark {
-  background: #020617;
-  color: white;
-}
-
-.dark .card-custom,
-.dark .topbar {
-  background: #1e293b;
-  color: white;
-}
-
-.dashboard-card {
-  border-radius: 12px;
-  border: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  background: #ffffff;
-}
-
-.dark-mode {
-  background-color: #0f172a;
-  color: #e2e8f0;
-}
-
-.dark-mode .dashboard-card {
-  background-color: #1e293b;
-  color: #e2e8f0;
-}
-
-.summary-card {
-  border-radius: 12px;
-  padding: 20px;
-  background: white;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-}
-
-.dark-mode .summary-card {
-  background: #1e293b;
-}
-
-table {
-  font-size: 14px;
+.table-light {
+  background-color: #f1f5f9 !important;
 }
 
 tr:hover {
   background-color: rgba(0, 0, 0, 0.03);
 }
 
-.dark-mode tr:hover {
-  background-color: rgba(255, 255, 255, 0.05);
+/* FORM */
+.form-control,
+.form-select {
+  font-size: 14px;
+  padding: 6px 10px;
 }
 
-.app-layout {
-  display: flex;
-  min-height: 100vh;
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
 }
 
-.sidebar {
-  width: 220px;
-  background: #1e293b;
-  color: #fff;
+/* BUTTON */
+.btn {
+  font-size: 14px;
+  padding: 6px 14px;
 }
 
-.sidebar h4 {
-  font-size: 20px;
+.btn-primary {
+  font-weight: 500;
 }
 
-.main-content {
-  flex: 1;
-  background: #f8fafc;
+/* TRANSACTION ROW */
+.transaction-row {
+  transition: all 0.2s ease;
 }
 
-.content-wrapper {
-  max-width: 1200px;
-  margin: auto;
+.transaction-row:hover {
+  background-color: rgba(0, 0, 0, 0.04);
 }
 
+/* DARK MODE */
 .dark-mode {
   background-color: #0f172a;
   color: #e2e8f0;
@@ -174,92 +198,46 @@ tr:hover {
   background-color: #020617;
 }
 
-select {
-  font-size: 14px;
-}
-
-.topbar {
-  background: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.dark-mode .topbar {
+.dark-mode .navbar-custom {
   background: #1e293b;
-  border-bottom: 1px solid #334155;
-}
-
-.topbar h5 {
-  font-size: 18px;
-}
-
-.topbar button {
-  transition: all 0.2s ease;
-}
-
-.topbar button:hover {
-  transform: scale(1.05);
-}
-
-.icon-box {
-  width: 45px;
-  height: 45px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   color: white;
-  font-size: 20px;
 }
 
-.bg-primary {
-  background-color: #3b82f6 !important;
-}
-.bg-success {
-  background-color: #22c55e !important;
-}
-.bg-danger {
-  background-color: #ef4444 !important;
-}
-
-.transaction-row {
-  transition: all 0.2s ease;
-}
-
-.transaction-row:hover {
-  background-color: rgba(0, 0, 0, 0.04);
-}
-
-.dark-mode .transaction-row:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-}
-
-.table-light {
-  background-color: #f1f5f9 !important;
-}
-.dark-mode .table-light {
-  background-color: #334155 !important;
-  color: #e2e8f0;
-}
-.form-control:focus,
-.form-select:focus {
-  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
-  border-color: #3b82f6;
-}
-
-.btn-primary {
-  font-weight: 500;
-}
-
-.insight-row {
-  padding: 6px 0;
-}
-.dark-mode .dashboard-card {
+.dark-mode .card-custom,
+.dark-mode .dashboard-card,
+.dark-mode .summary-card {
   background-color: #1e293b;
   color: #e2e8f0;
 }
 
+.dark-mode .table-light {
+  background-color: #334155 !important;
+  color: #e2e8f0;
+}
+
+.dark-mode tr:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
 .dark-mode hr {
   border-color: #334155;
+}
+
+/* CHART */
+.chart-box {
+  width: 100%;
+  height: 280px;
+}
+
+/* MOBILE FIX */
+@media (max-width: 768px) {
+  .content-wrapper {
+    padding: 12px;
+  }
+
+  .navbar-custom {
+    padding: 12px 16px;
+  }
 }
 
 @media (max-width: 425px) {
